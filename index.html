@@ -204,7 +204,7 @@ nav .right{display:flex;align-items:center}
 .wall figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:700 14px/1.3 var(--sans);transform:translateY(100%);transition:transform .35s}
 .wall figure:hover figcaption,.wall figure:focus-visible figcaption{transform:none}
 .wall figcaption span{display:block;font:700 11px/1.6 var(--sans);letter-spacing:.18em;color:var(--yellow)}
-@media (max-width:900px){.wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.wall figure{grid-column:span 1!important;grid-row:span 1!important}.wall figure:first-child{grid-column:span 2!important;grid-row:span 2!important}.wall figcaption{transform:none}}
+@media (max-width:900px){.wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.wall figure{grid-column:span 1!important;grid-row:span 1!important}.wall figure:first-child{grid-column:span 2!important;grid-row:span 2!important}.wall figure:last-child:nth-child(even){grid-column:span 2!important}.wall figcaption{transform:none}}
 .lb{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px}
 .lb.open{display:flex}
 .lb img{max-height:80vh;max-width:92vw;width:auto}
@@ -341,7 +341,7 @@ footer .row a{color:#fff}
   <div class="track" id="track">
     <article class="card"><div class="img"><img src="assets/f1-1995-a.jpg" alt="Form 1, 1995" loading="lazy" width="720" height="508"><div class="yr">1995</div></div><div class="body"><div class="lbl tag">Form 1</div><h3>Prep School</h3><p>Twelve years old and far from home. On weekday mornings the Prep School assembly sang <i lang="ms">Suria</i> and <i lang="ms">Warisan</i>.</p></div></article>
     <article class="card"><div class="img"><img src="assets/dorm-b-1995.jpg" alt="Dorm B, 1995" loading="lazy" width="720" height="473"><div class="yr">1995</div></div><div class="body"><div class="lbl tag">Dorm B</div><h3>First roommates</h3><p>The first room we shared with strangers, who soon became brothers.</p></div></article>
-    <article class="card"><div class="img"><img src="assets/pmr-1997.jpg" alt="8A and 9A scorers of PMR 1997" loading="lazy" width="720" height="221"><div class="yr">1997</div></div><div class="body"><div class="lbl tag">Form 3</div><h3>PMR</h3><p>The first big national exam. Here are the 8A and 9A scorers of PMR 1997.</p></div></article>
+    <article class="card"><div class="img"><img src="assets/pmr-1997.jpg" alt="8A and 9A scorers of PMR 1997" loading="lazy" width="720" height="221"><div class="yr">1997</div></div><div class="body"><div class="lbl tag">Form 3</div><h3>PMR</h3><p>The first big national exam. The College passed 100 per cent, with 53 straight-A candidates. Four of us scored 9A and made the national papers.</p></div></article>
     <article class="card"><div class="img"><img src="assets/4sc1-1998.jpg" alt="Class 4 Science 1, 1998" loading="lazy" width="720" height="472"><div class="yr">1998</div></div><div class="body"><div class="lbl tag">Form 4</div><h3>New faces</h3><p>A new group joined the batch in Form 4, and the Class of 1999 took its final shape. Pictured: Four Science One, from above.</p></div></article>
     <article class="card"><div class="img"><img src="assets/f5-1999.jpg" alt="Form 5, 1999" loading="lazy" width="720" height="361"><div class="yr">1999</div></div><div class="body"><div class="lbl tag">Form 5</div><h3>SPM and goodbye</h3><p>The whole batch in front of Big School for one last photograph.</p></div></article>
     <article class="card"><div class="img"><img src="assets/stamp-2005.jpg" alt="Centenary stamp, 2005" loading="lazy" width="266" height="198"><div class="yr">2005</div></div><div class="body"><div class="lbl tag">Centenary</div><h3>The College turns 100</h3><p>26 March 2005. The commemorative stamp shows the Prep School.</p></div></article>
@@ -568,10 +568,10 @@ footer .row a{color:#fff}
     ['5sc1-1999.jpg','Class 5 Science 1','1999','grid-column:span 6;grid-row:span 3'],['4sc1-1998.jpg','Class 4 Science 1','1998','grid-column:span 6;grid-row:span 3'],
     ['f1-1995-a.jpg','Form 1','1995','grid-column:span 4;grid-row:span 2'],['f1-1995-b.jpg','Form 1','1995','grid-column:span 4;grid-row:span 2'],['f1-1995-c.jpg','Form 1','1995','grid-column:span 4;grid-row:span 2'],
     ['f5-1999.jpg','Form 5, in front of Big School','1999','grid-column:span 7;grid-row:span 3'],['reunion-2019-b.jpg','Reunion at Big School','2019','grid-column:span 5;grid-row:span 3'],
-    ['pmr-1997.jpg','8A and 9A scorers, PMR','1997','grid-column:span 12;grid-row:span 3']];
+    ['pmr-1997-news.jpg','In the national news: four 9A scorers, PMR','1997','grid-column:span 2;grid-row:span 3','top'],['pmr-1997.jpg','8A and 9A scorers, PMR','1997','grid-column:span 10;grid-row:span 3','55% 50%']];
   var W=document.getElementById('wallg');
   P.forEach(function(p,i){var f=document.createElement('figure');f.style.cssText=p[3];f.tabIndex=0;f.setAttribute('role','button');
-    f.innerHTML='<img src="assets/'+p[0]+'" alt="'+p[1]+', '+p[2]+'" loading="lazy"><figcaption><span>'+p[2]+'</span>'+p[1]+'</figcaption>';
+    f.innerHTML='<img src="assets/'+p[0]+'" alt="'+p[1]+', '+p[2]+'" loading="lazy"'+(p[4]?' style="object-position:'+p[4]+'"':'')+'><figcaption><span>'+p[2]+'</span>'+p[1]+'</figcaption>';
     f.onclick=function(){ol(i)};f.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ol(i)}};W.appendChild(f)});
   var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p'),c=0,lastF=null;
   function sh(i){c=(i+P.length)%P.length;lbi.src='assets/'+P[c][0];lbi.alt=P[c][1];lbp.textContent=P[c][2]+' · '+P[c][1]}
