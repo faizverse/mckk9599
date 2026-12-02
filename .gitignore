@@ -1,0 +1,5 @@
+# Local-only: tooling, planning notes and Claude config are never published
+.claude/
+CLAUDE.md
+docs/
+.DS_Store
