@@ -148,7 +148,9 @@ nav .right{display:flex;align-items:center}
 .card .img{aspect-ratio:4/3;overflow:hidden;position:relative;background:#000}
 .card img{width:100%;height:100%;object-fit:cover;filter:grayscale(.8);transition:filter .6s,transform .8s;pointer-events:none}
 .card:hover img{filter:none;transform:scale(1.04)}
-.card .yr{position:absolute;left:16px;bottom:-12px;font:900 104px/1 var(--sans);color:transparent;-webkit-text-stroke:2px #fff;letter-spacing:-.03em}
+.card .img.paper img{object-position:50% 0}
+.card .img.paper::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.6));pointer-events:none}
+.card .yr{z-index:1;position:absolute;left:16px;bottom:-12px;font:900 104px/1 var(--sans);color:transparent;-webkit-text-stroke:2px #fff;letter-spacing:-.03em}
 .card .body{padding:24px 24px 28px}
 .card h3{font:900 22px/1.2 var(--sans);margin:10px 0 8px;text-transform:uppercase;letter-spacing:.01em}
 .card p{color:var(--muted);font-size:16px}
@@ -341,7 +343,7 @@ footer .row a{color:#fff}
   <div class="track" id="track">
     <article class="card"><div class="img"><img src="assets/f1-1995-a.jpg" alt="Form 1, 1995" loading="lazy" width="720" height="508"><div class="yr">1995</div></div><div class="body"><div class="lbl tag">Form 1</div><h3>Prep School</h3><p>Twelve years old and far from home. On weekday mornings the Prep School assembly sang <i lang="ms">Suria</i> and <i lang="ms">Warisan</i>.</p></div></article>
     <article class="card"><div class="img"><img src="assets/dorm-b-1995.jpg" alt="Dorm B, 1995" loading="lazy" width="720" height="473"><div class="yr">1995</div></div><div class="body"><div class="lbl tag">Dorm B</div><h3>First roommates</h3><p>The first room we shared with strangers, who soon became brothers.</p></div></article>
-    <article class="card"><div class="img"><img src="assets/pmr-1997.jpg" alt="8A and 9A scorers of PMR 1997" loading="lazy" width="720" height="221"><div class="yr">1997</div></div><div class="body"><div class="lbl tag">Form 3</div><h3>PMR</h3><p>The first big national exam. The College passed 100 per cent, with 53 straight-A candidates. Four of us scored 9A and made the national papers.</p></div></article>
+    <article class="card"><div class="img paper"><img src="assets/pmr-1997-news.jpg" alt="Newspaper clipping, Kolej Melayu terus cemerlang, on the PMR 1997 results" loading="lazy" width="400" height="1200"><div class="yr">1997</div></div><div class="body"><div class="lbl tag">Form 3</div><h3>PMR</h3><p>The first big national exam. The College passed 100 per cent, with 53 straight-A candidates. Four of us scored 9A and made the national papers.</p></div></article>
     <article class="card"><div class="img"><img src="assets/4sc1-1998.jpg" alt="Class 4 Science 1, 1998" loading="lazy" width="720" height="472"><div class="yr">1998</div></div><div class="body"><div class="lbl tag">Form 4</div><h3>New faces</h3><p>A new group joined the batch in Form 4, and the Class of 1999 took its final shape. Pictured: Four Science One, from above.</p></div></article>
     <article class="card"><div class="img"><img src="assets/f5-1999.jpg" alt="Form 5, 1999" loading="lazy" width="720" height="361"><div class="yr">1999</div></div><div class="body"><div class="lbl tag">Form 5</div><h3>SPM and goodbye</h3><p>The whole batch in front of Big School for one last photograph.</p></div></article>
     <article class="card"><div class="img"><img src="assets/stamp-2005.jpg" alt="Centenary stamp, 2005" loading="lazy" width="266" height="198"><div class="yr">2005</div></div><div class="body"><div class="lbl tag">Centenary</div><h3>The College turns 100</h3><p>26 March 2005. The commemorative stamp shows the Prep School.</p></div></article>
