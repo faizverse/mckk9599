@@ -26,4 +26,4 @@ Then open http://localhost:8090.
 - `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`: icons
 - `sitemap.xml`, `robots.txt`: for search engines
 
-Web admin: Dr Muhammad Faiz Bukhori
+Web admin: Dr. Muhammad Faiz Bukhori
