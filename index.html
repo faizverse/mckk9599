@@ -120,8 +120,6 @@ nav .right{display:flex;align-items:center}
 .board div{background:rgba(0,0,0,.72);padding:16px 24px;min-width:150px}
 .board .n{font:900 52px/1 var(--sans);color:var(--yellow);font-variant-numeric:tabular-nums}
 .board .n.r{color:#fff}
-.board a.go{display:block;color:inherit;text-decoration:none}
-.board a.go:hover .l,.board a.go:focus-visible .l{color:#fff}
 .board .l{font:700 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--d-muted);margin-top:8px}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero .crestbox{justify-self:start;order:-1;padding:12px 14px}.hero .crestbox img{width:70px}.board{grid-template-columns:repeat(3,1fr);width:100%}.board div{min-width:0;padding:12px}.board .n{font-size:34px}}
 
@@ -322,7 +320,7 @@ footer .row a{color:#fff}
         <p class="sub">We came through the gates as Form 1 boys in 1995. In 1998, more brothers joined us in Form 4. We left after SPM in 1999 as one batch, and we have been brothers ever since. This is where we keep it all: our photos, our years at the College and every cheer we shouted from the stands.</p>
         <div class="board" aria-label="At a glance">
           <div><div class="n">1995</div><div class="l">Form 1<br>intake</div></div>
-          <div><a class="go" href="#songs" aria-label="21 cheering songs: open the Songbook"><div class="n" id="ncheers">21</div><div class="l">Cheering<br>songs</div></a></div>
+          <div><div class="n">161</div><div class="l">Brothers in<br>Form 5, 1999</div></div>
           <div><div class="n r" id="out">27</div><div class="l">Years since<br>SPM 1999</div></div>
         </div>
       </div>
@@ -525,7 +523,6 @@ footer .row a{color:#fff}
 (function(){
   var Y=new Date().getFullYear();
   document.getElementById('out').textContent=Y-1999;
-  if(window.SONGS)document.getElementById('ncheers').textContent=SONGS.length;
 
   var nav=document.getElementById('nav');function ns(){nav.classList.toggle('solid',scrollY>40)}addEventListener('scroll',ns,{passive:true});ns();
 
