@@ -224,6 +224,16 @@ nav .right{display:flex;align-items:center}
 @media (max-width:860px){.book{grid-template-columns:1fr}.toc{border-right:0;border-bottom:1px solid var(--line)}.toc ol{max-height:230px}.page{padding:38px 22px 28px}.page h3{font-size:36px}.lyrics{font-size:18px}.page .ctl small{display:none}}
 
 /* wall */
+.wyrs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.wyrs button{min-height:44px;min-width:64px;padding:0 16px;background:none;border:2px solid #444;color:#fff;font:700 15px/1 var(--sans);cursor:pointer;border-radius:22px}
+.wyrs button:hover{border-color:var(--yellow)}
+.wyrs button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#000}
+.wyrs button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wyrs small{font-weight:500;opacity:.7;margin-left:6px}
+.wall.f{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:200px}
+.wall.f figure{grid-column:auto!important;grid-row:auto!important}
+.wall figure[hidden]{display:none}
+@media (max-width:600px){.wyrs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.wyrs button{flex:none}}
 .wall{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:110px;gap:8px}
 .wall figure{position:relative;overflow:hidden;cursor:zoom-in;background:#111}
 .wall img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.9);transition:filter .5s,transform .8s}
@@ -231,7 +241,7 @@ nav .right{display:flex;align-items:center}
 .wall figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:700 14px/1.3 var(--sans);transform:translateY(100%);transition:transform .35s}
 .wall figure:hover figcaption,.wall figure:focus-visible figcaption{transform:none}
 .wall figcaption span{display:block;font:700 11px/1.6 var(--sans);letter-spacing:.18em;color:var(--yellow)}
-@media (max-width:900px){.wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.wall figure{grid-column:span 1!important;grid-row:span 1!important}.wall figure:first-child{grid-column:span 2!important;grid-row:span 2!important}.wall figure:last-child:nth-child(even){grid-column:span 2!important}.wall figcaption{transform:none}}
+@media (max-width:900px){.wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.wall figure{grid-column:span 1!important;grid-row:span 1!important}.wall figure:first-child{grid-column:span 2!important;grid-row:span 2!important}.wall figure:last-child:nth-child(even){grid-column:span 2!important}.wall.f{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.wall.f figure{grid-column:span 1!important;grid-row:span 1!important}.wall.f figure.w2{grid-column:span 2!important}.wall figcaption{transform:none}}
 .lb{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px}
 .lb.open{display:flex}
 .lb img{max-height:80vh;max-width:92vw;width:auto}
@@ -372,6 +382,7 @@ footer .row a{color:#fff}
     <article class="card"><div class="img paper"><img src="assets/pmr-1997-news.jpg" alt="Newspaper clipping, Kolej Melayu terus cemerlang, on the PMR 1997 results" loading="lazy" width="400" height="1200"><div class="yr">1997</div></div><div class="body"><div class="lbl tag">Form 3</div><h3>PMR</h3><p>The first big national exam. The College passed 100 per cent, with 53 straight-A candidates. Four of us scored 9A and made the national papers.</p></div></article>
     <article class="card"><div class="img"><img src="assets/4sc1-1998.jpg" alt="Class 4 Science 1, 1998" loading="lazy" width="720" height="472"><div class="yr">1998</div></div><div class="body"><div class="lbl tag">Form 4</div><h3>New faces</h3><p>A new group joined the batch in Form 4, and the Class of 1999 took its final shape. Pictured: Four Science One, from above.</p></div></article>
     <article class="card"><div class="img"><img src="assets/f5-1999.jpg" alt="Form 5, 1999" loading="lazy" width="720" height="361"><div class="yr">1999</div></div><div class="body"><div class="lbl tag">Form 5</div><h3>SPM and goodbye</h3><p>The whole batch in front of Big School for one last photograph.</p></div></article>
+    <article class="card"><div class="img"><img src="assets/spm-results-2000.jpg" alt="SPM results day, 4 April 2000" loading="lazy" width="1600" height="1094"><div class="yr">2000</div></div><div class="body"><div class="lbl tag">SPM results</div><h3>Results day</h3><p>We took the midnight train from KL back to Kuala Kangsar, and collected our SPM results on 4 April 2000.</p></div></article>
     <article class="card"><div class="img"><img src="assets/stamp-2005.jpg" alt="Centenary stamp, 2005" loading="lazy" width="266" height="198"><div class="yr">2005</div></div><div class="body"><div class="lbl tag">Centenary</div><h3>The College turns 100</h3><p>26 March 2005. The commemorative stamp shows the Prep School.</p></div></article>
     <article class="card"><div class="img"><img src="assets/reunion-2019-b.jpg" alt="Reunion 2019" loading="lazy" width="573" height="382"><div class="yr">2019</div></div><div class="body"><div class="lbl tag">Reunion</div><h3>Twenty years on</h3><p>Back on the field in front of Big School, older and louder than ever.</p></div></article>
   </div>
@@ -418,6 +429,7 @@ footer .row a{color:#fff}
 <section id="wall" class="dark">
   <div class="wrap">
     <div class="head rv"><div><div class="lbl tag">The album</div><h2 style="margin-top:18px"><span class="o">Photos</span></h2></div><p>Every photo we could find. Hover to bring back the colour, and click to view it larger. Got more? Send them in.</p></div>
+    <div class="wyrs rv" id="wyrs" role="group" aria-label="Show photos from"></div>
     <div class="wall rv" id="wallg"></div>
   </div>
 </section>
@@ -606,20 +618,39 @@ footer .row a{color:#fff}
     ['5sc1-1999.jpg','Class 5 Science 1','1999','grid-column:span 6;grid-row:span 3'],['4sc1-1998.jpg','Class 4 Science 1','1998','grid-column:span 6;grid-row:span 3'],
     ['f1-1995-a.jpg','Form 1','1995','grid-column:span 4;grid-row:span 2'],['f1-1995-b.jpg','Form 1','1995','grid-column:span 4;grid-row:span 2'],['f1-1995-c.jpg','Form 1','1995','grid-column:span 4;grid-row:span 2'],
     ['f5-1999.jpg','Form 5, in front of Big School','1999','grid-column:span 7;grid-row:span 3'],['reunion-2019-b.jpg','Reunion at Big School','2019','grid-column:span 5;grid-row:span 3'],
-    ['pmr-1997-news.jpg','In the national news: four 9A scorers, PMR','1997','grid-column:span 2;grid-row:span 3','top'],['pmr-1997.jpg','8A and 9A scorers, PMR','1997','grid-column:span 10;grid-row:span 3','55% 50%']];
+    ['pmr-1997-news.jpg','In the national news: four 9A scorers, PMR','1997','grid-column:span 2;grid-row:span 3','top'],['pmr-1997.jpg','8A and 9A scorers, PMR','1997','grid-column:span 10;grid-row:span 3','55% 50%'],
+    ['f2-1996-new-hostel.jpg','Form 2, New Hostel','1996','grid-column:span 7;grid-row:span 3'],['kolet-1999.jpg','Off to Friday prayers in baju Melayu and kolet samping','1999','grid-column:span 5;grid-row:span 3'],
+    ['cheering-1999-a.jpg','Cheering for the College on the Big School field','1999','grid-column:span 4;grid-row:span 2'],['cheering-1999-b.jpg','In the cheering jerseys','1999','grid-column:span 4;grid-row:span 2'],['uniformed-1999.jpg','Uniformed club activities, May','1999','grid-column:span 4;grid-row:span 2'],
+    ['pangkor-1999.jpg','By boat to Pulau Pangkor: the whole of Form 5, before SPM','1999','grid-column:span 6;grid-row:span 3'],['langkawi-1999-a.jpg','Langkawi','1999','grid-column:span 6;grid-row:span 3'],
+    ['trek-1999.jpg','Batch trip, March','1999','grid-column:span 3;grid-row:span 4','50% 70%'],['langkawi-1999-b.jpg','Langkawi, October','1999','grid-column:span 5;grid-row:span 2'],['f5-1999-feb.jpg','Form 5, February','1999','grid-column:span 4;grid-row:span 2'],['f5-1999-may.jpg','Form 5, May','1999','grid-column:span 5;grid-row:span 2'],['f5-1999-july.jpg','Class 5 Science 1, July','1999','grid-column:span 4;grid-row:span 2'],
+    ['spm-paper-1999.jpg','After an SPM paper, December','1999','grid-column:span 6;grid-row:span 3'],['last-day-1999.jpg','Last day as Form 5, after the last SPM paper','1999','grid-column:span 6;grid-row:span 3'],
+    ['train-2000.jpg','The midnight train from KL to Kuala Kangsar, the night before SPM results','2000','grid-column:span 4;grid-row:span 2'],['train-2000-b.jpg','Off the midnight train on results day','2000','grid-column:span 4;grid-row:span 2'],['spm-results-2000.jpg','SPM results day, 4 April','2000','grid-column:span 4;grid-row:span 2']];
   var W=document.getElementById('wallg');
   P.forEach(function(p,i){var f=document.createElement('figure');f.style.cssText=p[3];f.tabIndex=0;f.setAttribute('role','button');
     f.innerHTML='<img src="assets/'+p[0]+'" alt="'+p[1]+', '+p[2]+'" loading="lazy"'+(p[4]?' style="object-position:'+p[4]+'"':'')+'><figcaption><span>'+p[2]+'</span>'+p[1]+'</figcaption>';
     f.onclick=function(){ol(i)};f.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ol(i)}};W.appendChild(f)});
-  var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p'),c=0,lastF=null;
-  function sh(i){c=(i+P.length)%P.length;lbi.src='assets/'+P[c][0];lbi.alt=P[c][1];lbp.textContent=P[c][2]+' · '+P[c][1]}
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p'),c=0,lastF=null,yr='';
+  var figs=[].slice.call(W.children);
+  function vis(){return P.map(function(p,i){return i}).filter(function(i){return !yr||P[i][2]===yr})}
+  function st(d){var v=vis(),k=v.indexOf(c);sh(v[(k+d+v.length)%v.length])}
+  function sh(i){c=i;lbi.src='assets/'+P[c][0];lbi.alt=P[c][1];lbp.textContent=P[c][2]+' · '+P[c][1]}
+  (function(){
+    var ys=[];P.forEach(function(p){if(ys.indexOf(p[2])<0)ys.push(p[2])});ys.sort();
+    var box=document.getElementById('wyrs');
+    box.innerHTML=['<button type="button" data-y="" aria-pressed="true">All<small>'+P.length+'</small></button>'].concat(ys.map(function(y){var n=P.filter(function(p){return p[2]===y}).length;return '<button type="button" data-y="'+y+'" aria-pressed="false">'+y+'<small>'+n+'</small></button>'})).join('');
+    box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;yr=b.getAttribute('data-y');
+      [].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      W.classList.toggle('f',!!yr);var shown=[];
+      figs.forEach(function(f,i){var on=!yr||P[i][2]===yr;f.hidden=!on;f.classList.remove('w2');if(on)shown.push(f)});
+      if(yr&&shown.length%2)shown[shown.length-1].classList.add('w2')});
+  })();
   function ol(i){lastF=document.activeElement;sh(i);lb.classList.add('open');lb.querySelector('.x').focus()}
   function cl(){lb.classList.remove('open');if(lastF)lastF.focus()}
-  lb.querySelector('.x').onclick=cl;lb.querySelector('.pv').onclick=function(){sh(c-1)};lb.querySelector('.nx').onclick=function(){sh(c+1)};lb.onclick=function(e){if(e.target===lb)cl()};
+  lb.querySelector('.x').onclick=cl;lb.querySelector('.pv').onclick=function(){st(-1)};lb.querySelector('.nx').onclick=function(){st(1)};lb.onclick=function(e){if(e.target===lb)cl()};
 
   document.addEventListener('keydown',function(e){
     if(sheet.classList.contains('open')){if(e.key==='Escape')sheetOpen(false);return}
-    if(lb.classList.contains('open')){if(e.key==='Escape')cl();if(e.key==='ArrowLeft')sh(c-1);if(e.key==='ArrowRight')sh(c+1);return}
+    if(lb.classList.contains('open')){if(e.key==='Escape')cl();if(e.key==='ArrowLeft')st(-1);if(e.key==='ArrowRight')st(1);return}
     if(e.target.closest&&e.target.closest('input,.track,.rtabs'))return;
     var b=document.querySelector('.book').getBoundingClientRect();
     if(b.top<innerHeight*.6&&b.bottom>innerHeight*.4){if(e.key==='ArrowLeft')song(si-1);if(e.key==='ArrowRight')song(si+1)}
