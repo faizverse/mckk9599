@@ -233,6 +233,8 @@ nav .right{display:flex;align-items:center}
 .wall.f{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:200px}
 .wall.f figure{grid-column:auto!important;grid-row:auto!important}
 .wall figure[hidden]{display:none}
+.wnote{margin-top:18px;color:#bbb;font-size:15px}
+.wnote a{color:var(--yellow)}
 @media (max-width:600px){.wyrs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.wyrs button{flex:none}}
 .wall{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:110px;gap:8px}
 .wall figure{position:relative;overflow:hidden;cursor:zoom-in;background:#111}
@@ -431,6 +433,7 @@ footer .row a{color:#fff}
     <div class="head rv"><div><div class="lbl tag">The album</div><h2 style="margin-top:18px"><span class="o">Photos</span></h2></div><p>Every photo we could find. Hover to bring back the colour, and click to view it larger. Got more? Send them in.</p></div>
     <div class="wyrs rv" id="wyrs" role="group" aria-label="Show photos from"></div>
     <div class="wall rv" id="wallg"></div>
+    <p class="wnote">In a photo and want it removed? <a href="https://faizverse.github.io/drfaizb/">Message the web admin</a>.</p>
   </div>
 </section>
 
