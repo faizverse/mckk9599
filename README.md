@@ -1,8 +1,6 @@
-# MCKK Class of 1999
+# mckk9599
 
-The online home of the Malay College Kuala Kangsar Class of 1999 (Form 1 intake 1995, Form 4 intake 1998).
-
-**Live:** https://faizverse.github.io/mckk9599/
+Source files for the website at https://faizverse.github.io/mckk9599/
 
 ## Publishing
 
