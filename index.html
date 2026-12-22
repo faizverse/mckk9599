@@ -108,9 +108,10 @@ nav .right{display:flex;align-items:center}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:120px 0 56px;color:#fff;background:var(--black)}
-.hero .bg{position:absolute;inset:0;background:url(assets/reunion-2019.jpg) center 62%/cover;filter:grayscale(1) contrast(1.05) brightness(.6);transform:scale(1.06);animation:drift 24s ease-in-out infinite alternate}
+.hero .bg{position:absolute;inset:0;background:url(assets/reunion-2019.jpg) center 62%/cover;filter:grayscale(1) contrast(1.05) brightness(.95);transform:scale(1.06);animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.14) translateY(-1.5%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.92) 85%),linear-gradient(90deg,rgba(128,0,0,.75),rgba(128,0,0,0) 65%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 78%,rgba(0,0,0,.6) 100%),linear-gradient(90deg,rgba(40,0,0,.93) 0,rgba(52,0,0,.88) 45%,rgba(70,0,0,.35) 66%,rgba(80,0,0,.05) 85%)}
+@media (max-width:1180px){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 24%),linear-gradient(90deg,rgba(40,0,0,.93) 0,rgba(52,0,0,.88) 60%,rgba(70,0,0,.2) 86%)}}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
 .hero .crestbox{padding:18px 20px;align-self:start;justify-self:end}
@@ -123,7 +124,19 @@ nav .right{display:flex;align-items:center}
 .board .n{font:900 52px/1 var(--sans);color:var(--yellow);font-variant-numeric:tabular-nums}
 .board .n.r{color:#fff}
 .board .l{font:700 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--d-muted);margin-top:8px}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero .crestbox{justify-self:start;order:-1;padding:12px 14px}.hero .crestbox img{width:70px}.board{grid-template-columns:repeat(3,1fr);width:100%}.board div{min-width:0;padding:12px}.board .n{font-size:34px}}
+/* phones and tablets: the photo sits on top, the words below it, so the board fits the first screen */
+@media (max-width:900px){
+.hero{display:block;min-height:0;padding:clamp(206px,56vw,480px) 0 28px}
+.hero .bg{inset:0 0 auto;height:clamp(230px,62vw,540px);background-size:190% auto;background-position:50% 84%;transform:none;animation:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.7) 0,rgba(0,0,0,0) 110px)}
+.hero-grid{display:block;position:relative}
+.hero .crestbox{position:absolute;right:0;top:26px;padding:8px 9px}.hero .crestbox img{width:52px}
+.hero .tag{font-size:10px;letter-spacing:.12em;gap:0}.hero .tag::before{display:none}
+.hero h1{font-size:clamp(46px,13.6vw,104px);margin-top:12px}
+.hero .sub{font-size:16px;line-height:1.5;margin-top:14px}
+.board{grid-template-columns:repeat(3,1fr);width:100%;margin-top:18px}.board div{min-width:0;padding:14px 12px}.board div div{padding:0;background:none}.board .n{font-size:34px}.board .l{margin-top:6px;letter-spacing:.1em}}
+@media (max-width:350px){.hero h1{font-size:38px;padding-right:74px}.hq div{padding:12px!important}.board div{padding:12px 8px}.board .n{font-size:28px}.board .l{letter-spacing:.04em}}
+@media (min-width:601px) and (max-width:900px){.hero .crestbox img{width:84px}.hero .tag{font-size:12px}.hero .sub{font-size:18px}}
 
 /* ticker */
 .ticker{background:var(--yellow);color:#000;overflow:hidden;white-space:nowrap;border-block:3px solid #000}
@@ -173,8 +186,8 @@ nav .right{display:flex;align-items:center}
 .card{flex:0 0 min(440px,84vw);scroll-snap-align:start;background:var(--white);border:1px solid var(--line);position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
 .card:hover{border-color:var(--maroon);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
 .card .img{aspect-ratio:4/3;overflow:hidden;position:relative;background:#000}
-.card img{width:100%;height:100%;object-fit:cover;filter:grayscale(.8);transition:filter .6s,transform .8s;pointer-events:none}
-.card:hover img{filter:none;transform:scale(1.04)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s;pointer-events:none}
+.card:hover img{transform:scale(1.04)}
 .card .img.paper img{object-position:50% 0}
 .card .img.paper::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.6));pointer-events:none}
 .card .yr{z-index:1;position:absolute;left:16px;bottom:-12px;font:900 104px/1 var(--sans);color:transparent;-webkit-text-stroke:2px #fff;letter-spacing:-.03em}
@@ -236,16 +249,21 @@ nav .right{display:flex;align-items:center}
 .wall.f figure{grid-column:auto!important;grid-row:auto!important}
 .wall figure[hidden]{display:none}
 .wnote{margin-top:18px;color:#bbb;font-size:15px}
-.wnote a{color:var(--yellow)}
+.wnote a,#wall .head a{color:var(--yellow)}
+.tch{display:none}
+@media (hover:none),(max-width:900px){.mse{display:none}.tch{display:inline}}
 @media (max-width:600px){.wyrs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.wyrs button{flex:none}}
 .wall{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:110px;gap:8px}
 .wall figure{position:relative;overflow:hidden;cursor:zoom-in;background:#111}
-.wall img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.9);transition:filter .5s,transform .8s}
-.wall figure:hover img,.wall figure:focus-visible img{filter:none;transform:scale(1.05)}
+.wall img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.wall figure:hover img,.wall figure:focus-visible img{transform:scale(1.05)}
 .wall figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:700 14px/1.3 var(--sans);transform:translateY(100%);transition:transform .35s}
 .wall figure:hover figcaption,.wall figure:focus-visible figcaption{transform:none}
 .wall figcaption span{display:block;font:700 11px/1.6 var(--sans);letter-spacing:.18em;color:var(--yellow)}
 @media (max-width:900px){.wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.wall figure{grid-column:span 1!important;grid-row:span 1!important}.wall figure:first-child{grid-column:span 2!important;grid-row:span 2!important}.wall figure:last-child:nth-child(even){grid-column:span 2!important}.wall.f{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.wall.f figure{grid-column:span 1!important;grid-row:span 1!important}.wall.f figure.w2{grid-column:span 2!important}.wall figcaption{transform:none}}
+/* no mouse to hover with: show the captions */
+@media (hover:none),(max-width:900px){.wall figcaption{transform:none}}
+@media (max-width:900px){.wall,.wall.f{grid-auto-rows:clamp(165px,30vw,240px)}.wall figcaption{padding:22px 10px 8px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.68) 40%,rgba(0,0,0,.88))}.wall figcaption span{font-size:10px}}
 .lb{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px}
 .lb.open{display:flex}
 .lb img{max-height:80vh;max-width:92vw;width:auto}
@@ -253,6 +271,7 @@ nav .right{display:flex;align-items:center}
 .lb button{position:absolute;background:none;border:2px solid #444;color:#fff;width:52px;height:52px;font:24px/1 var(--sans);cursor:pointer}
 .lb button:hover{border-color:var(--yellow)}
 .lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
+@media (max-width:900px){.lb .pv,.lb .nx{top:auto;bottom:24px}}
 
 /* college */
 .stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:3px solid var(--black);margin:48px 0 80px}
@@ -260,7 +279,7 @@ nav .right{display:flex;align-items:center}
 .stats .n{font:900 clamp(40px,4.6vw,68px)/1 var(--sans);color:var(--maroon)}
 .stats .l{font-size:15px;color:var(--muted);margin-top:8px;max-width:210px;line-height:1.45}
 @media (max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .motto-card{background:var(--maroon);color:#fff;padding:26px 28px;margin-top:22px}
 .motto-card b{display:block;font:italic 700 28px/1.2 var(--serif)}
 .motto-card span{display:block;font:15px/1.5 var(--serif);color:#f1dede;margin-top:6px}
@@ -272,6 +291,13 @@ nav .right{display:flex;align-items:center}
 .chron li.us{background:var(--maroon);color:#fff;padding:18px 16px;border-top-color:var(--maroon)}
 .chron li.us b{color:var(--yellow)}
 @media (max-width:900px){.chron{columns:1}.chron li{grid-template-columns:90px 1fr}}
+.fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 18px;border:2px solid var(--black);font:900 16px/1.2 var(--sans)}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";font:900 26px/1 var(--sans);color:var(--red)}
+.fold[open] summary::after{content:"\2212"}
+.fold summary:hover{background:var(--soft)}
+.fold[open] summary{margin-bottom:22px}
+@media (min-width:901px){.fold.ph summary{display:none}}
 .trad{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--black)}
 .trad div{padding:26px 24px;border-left:1px solid var(--line)}
 .trad div:first-child{border-left:0}
@@ -296,7 +322,7 @@ nav .right{display:flex;align-items:center}
 .relics figure{background:var(--soft);padding:8px}
 .relics img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .relics figcaption{font:700 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:8px}
-@media (max-width:900px){.hist{grid-template-columns:1fr;gap:40px}.relics{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.hist{grid-template-columns:minmax(0,1fr);gap:40px}.relics{grid-template-columns:1fr 1fr}}
 
 /* connect */
 .conn{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border:2px solid var(--black)}
@@ -432,7 +458,7 @@ footer .row a{color:#fff}
 
 <section id="wall" class="dark">
   <div class="wrap">
-    <div class="head rv"><div><div class="lbl tag">The album</div><h2 style="margin-top:18px"><span class="o">Photos</span></h2></div><p>Every photo we could find. Hover to bring back the colour, and click to view it larger. Got more? Send them in.</p></div>
+    <div class="head rv"><div><div class="lbl tag">The album</div><h2 style="margin-top:18px"><span class="o">Photos</span></h2></div><p>Every photo we could find. <span class="mse">Hover for the caption, and click to view it larger.</span><span class="tch">Tap one to view it larger, then swipe for the next.</span> Got more? <a href="https://faizverse.github.io/drfaizb/">Send them in</a>.</p></div>
     <div class="wyrs rv" id="wyrs" role="group" aria-label="Show photos from"></div>
     <div class="wall rv" id="wallg"></div>
     <p class="wnote">In a photo and want it removed? <a href="https://faizverse.github.io/drfaizb/">Message the web admin</a>.</p>
@@ -466,9 +492,11 @@ footer .row a{color:#fff}
     <div class="hist">
       <div class="rv">
         <p>The College, <i lang="ms">Kolej Melayu Kuala Kangsar</i> in Malay, began as an idea in a letter. On 24 February 1904, R J Wilkinson, Inspector of Schools for the Federated Malay States, proposed a special residential school for Malay boys. The Rulers of the four Federated Malay States backed it: Sultan Idris Murshidul ’Adzam Shah I of Perak, Sultan Alaiddin Sulaiman Shah of Selangor, Yam Tuan Tuanku Muhammad Shah of Negeri Sembilan and Sultan Ahmad Mu’adzam Shah of Pahang.</p>
+        <details class="fold ph" open><summary><span>Read the full story</span></summary>
         <p>The Malay Residential School of Kuala Kangsar opened on 2 January 1905 with 40 boys. Its first headmaster was William Hargreaves, formerly of Penang Free School. Some of the boys boarded in his rented house, and half the school was taught in a fowl house. Big School came into use on 1 May 1909, and on 11 December 1909 the Sultan of Perak opened it and the school became the Malay College Kuala Kangsar.</p>
         <div class="q">“…educated and trained on the lines of an English Public School.”<small>Government report, 1910</small></div>
         <p>The first boys came mostly from royal and noble families. In 1955 Tun Abdul Razak, then Minister of Education, opened the intake beyond royal and noble families, and since then selected Malay boys from across the country have been educated there. Its old boys include seven Yang di-Pertuan Agong, a Sultan of Brunei and a Prime Minister, along with leaders across government and industry.</p>
+        </details>
       </div>
       <div class="houses rv">
         <h3>The four houses</h3>
@@ -484,7 +512,8 @@ footer .row a{color:#fff}
     </div>
 
     <h3 class="sub-h rv">A College chronicle</h3>
-    <ul class="chron rv">
+    <details class="fold rv"><summary><span>18 dates, from 1904 to 2013</span></summary>
+    <ul class="chron">
       <li><b>1904</b><span>R J Wilkinson writes to the Resident-General on 24 February, proposing the school.</span></li>
       <li><b>1905</b><span>The Malay Residential School of Kuala Kangsar opens on 2 January with 40 boys under William Hargreaves.</span></li>
       <li><b>1909</b><span>Big School is opened by the Sultan of Perak on 11 December, and the school is renamed the Malay College Kuala Kangsar.</span></li>
@@ -504,6 +533,7 @@ footer .row a{color:#fff}
       <li><b>2010</b><span>Named one of Malaysia’s first High Performance Schools.</span></li>
       <li><b>2013</b><span>The Prep School turns 100.</span></li>
     </ul>
+    </details>
 
     <h3 class="sub-h rv">Kolet traditions</h3>
     <div class="trad rv">
@@ -656,6 +686,27 @@ footer .row a{color:#fff}
   function ol(i){lastF=document.activeElement;sh(i);lb.classList.add('open');lb.querySelector('.x').focus()}
   function cl(){lb.classList.remove('open');if(lastF)lastF.focus()}
   lb.querySelector('.x').onclick=cl;lb.querySelector('.pv').onclick=function(){st(-1)};lb.querySelector('.nx').onclick=function(){st(1)};lb.onclick=function(e){if(e.target===lb)cl()};
+
+  // swipe between photos; two fingers or a zoomed page are left to the browser
+  (function(){
+    var x0=null,y0=0,dx=0,ax='';
+    function zoomed(){return window.visualViewport&&visualViewport.scale>1.05}
+    function rest(){lbi.style.transition='transform .2s';lbi.style.transform='';x0=null;dx=0;ax=''}
+    lb.addEventListener('touchstart',function(e){if(e.touches.length>1||zoomed()){if(x0!==null)rest();return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;ax='';lbi.style.transition='none'},{passive:true});
+    lb.addEventListener('touchmove',function(e){if(x0===null||e.touches.length>1||zoomed())return;
+      var mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;
+      if(!ax&&Math.max(Math.abs(mx),Math.abs(my))>8)ax=Math.abs(mx)>Math.abs(my)?'x':'y';
+      if(e.cancelable)e.preventDefault();
+      if(ax==='x'){dx=mx;lbi.style.transform='translateX('+dx+'px)'}},{passive:false});
+    lb.addEventListener('touchend',function(){if(x0===null)return;var d=dx;rest();if(Math.abs(d)>50){lbi.style.transition='none';st(d<0?1:-1)}});
+    lb.addEventListener('touchcancel',rest);
+  })();
+
+  // College history: long parts start folded on phones, the chronicle everywhere
+  (function(){
+    var m=matchMedia('(max-width:900px)'),d=document.querySelectorAll('details.ph');
+    function f(){d.forEach(function(x){x.open=!m.matches})}f();m.addEventListener('change',f);
+  })();
 
   document.addEventListener('keydown',function(e){
     if(sheet.classList.contains('open')){if(e.key==='Escape')sheetOpen(false);return}
